@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,10 @@
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
 
 </head>
 <body>
@@ -47,6 +50,8 @@
           </button>
         </form>
     </div>
+    </dialog>
+        </div>
     </nav>
 
      <!-- CAROUSEL -->
@@ -89,73 +94,24 @@
   <div class="form-adorn-icon" aria-hidden="true">
     <svg class="bi" width="16" height="16"><use href="#search" /></svg>
   </div>
-  <input type="search" class="form-ghost" placeholder="Search...">
+  <input type="search" id="searchBox" class="form-ghost" placeholder="Search...">
 </label>
-
+</div>
 
 <!-- FILTER BUTTONS -->
-<label class="btn-check btn-solid theme-primary">
-  <input type="checkbox" checked autocomplete="off">
-  All
-</label>
 
-<label class="btn-check btn-solid theme-primary">
-  <input type="checkbox" autocomplete="off">
-  Art
-</label>
-
-<label class="btn-check btn-solid theme-primary">
-  <input type="checkbox" autocomplete="off">
-  Concerts
-</label>
-</div>
-
-<!-- CARDS (Featured events)-->
-<div class="row row-cols-1 md:row-cols-3 g-4 m-10">
-  <div class="col">
-    <div class="card h-100">
-      <img src="images/Feature 1.jpg" class="card-img-top" alt="Text reading:A city in tune, Mississaugas greatest hits">
-      <div class="card-body">
-        <h4 class="card-title">A City in Tune: Mississauga's Greatest Hits</h4>
-        <p class="card-text">12:00 p.m. - Adamson Estate</p>
-        <p class="card-text">From the 1960s to the present day, discover the artists who made Mississauga a powerhouse of global music and explore nearly seven decades of unforgettable hits.</p>
-      </div>
+<div class="d-flex gap-2 mb-3" id="filters">
+      <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
+      <button type="button" class="btn-solid theme-primary filter-btn" data-category="Art" aria-pressed="false">Art</button>
+      <button type="button" class="btn-solid theme-primary filter-btn" data-category="Concerts" aria-pressed="false">Concerts</button>
     </div>
-  </div>
 
-  <div class="col">
-    <div class="card h-100">
-      <img src="images/Card 2.jpg" class="card-img-top" alt="Image of a blue lion and yellow man with text reading: The originals live presents Daniel in the Lions' den live on stage">
-      <div class="card-body">
-        <h4 class="card-title">Daniel in the Lions' Den</h4>
-        <p class="card-text">6:30 p.m. - Living Arts Centre</p>
-        <p class="card-text">Presented by The Originals Live</p>
-      </div>
-    </div>
-  </div>
+     <p id="count" role="status" aria-live="polite"></p>
+    <p>Saved: <span id="savedCount">0</span></p>
 
-  <div class="col">
-    <div class="card h-100">
-      <img src="images/Card 3.jpg" class="card-img-top" alt="green mouth with film for a tongue with text reading: Ekran Polish Film Festival">
-      <div class="card-body">
-        <h4 class="card-title">Ekran Mississauga Polish Film Festival</h4>
-        <p class="card-text">6:30 p.m. - Living Arts Centre</p>
-        <p class="card-text">Welcome to the 17th EKRAN Polish Film Festival</p>
-      </div>
-    </div>
-  </div>
 
-  <div class="col">
-    <div class="card h-100">
-      <img src="images/Card 4.png" class="card-img-top" alt="Text reading: Encrore series - 2026 - 2027 SEASON, The Spongebob musical">
-      <div class="card-body">
-        <h4 class="card-title">The Spongebob Musical</h4>
-        <p class="card-text">8:00 p.m. - Meadowvale Theatre</p>
-        <p class="card-text">Presented by the Clarkson Music Theatre as part of the Encore Series</p>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- Cards javascript -->
+ <div class="row g-4" id="cardList"></div>
 
 
 
