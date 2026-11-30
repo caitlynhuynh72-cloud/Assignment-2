@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,54 +50,59 @@
     </nav>
 
     <!-- Heading -->
-     <h1 class="m-10"> Contact us </h1>
+  <header class="container my-4 d-flex justify-content-between align-items-center">
+    <h1 class="m-10"> Contact us </h1>
+  </header>
 
     <!-- FORM -->
-     <div class="container align-middle mt-10">
-   <div class="row mb-5">
-  <div class="col p-5">
-    <input type="text" class="form-control" placeholder="First name" aria-label="First name">
-  </div>
-  <div class="col p-5">
-    <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
-  </div>
+     <main class="container align-middle mt-10">
+
+         <form id="contactForm" style="max-width: 700px" novalidate>
+          
+            <div class="form-field mb-3">
+              <input type="text" class="form-control" placeholder="First name" aria-label="First name" required aria-describedby="firstNameFeedback">
+                <div id="firstNameFeedback" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-3">
+              <input type="text" class="form-control" placeholder="Last name" aria-label="Last name" required aria-describedby="lastNameFeedback">
+                <div id="lirstNameFeedback" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-3">
+              <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required aria-describedby="emailFeedback">
+                  <div id="emailFeedback" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-3">
+              <label for="fieldSelect" class="form-label">Message topic</label>
+                  <select class="form-control" id="fieldSelect">
+                    <option selected>Choose one…</option>
+                    <option value="1">Question</option>
+                    <option value="2">Comment</option>
+                    <option value="3">Help</option>
+                  </select>
+              </div>
+
+            <div class="form-field mb-3">
+              <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="4" required minlength="10" aria-describedby="messageFeedback"></textarea>
+                  <div id="messageFeedback" class="invalid-feedback"></div>
+              </div>
+
+            <div class="form-field mb-3">
+              <input type="checkbox" id="consent" class="check" required aria-describedby="consentFeedback">
+                <label for="consent">I agree to be contacted</label>
+                  <div id="consentFeedback" class="invalid-feedback"></div>
+              </div>
+              <button type="submit" class="btn-solid theme-primary">Submit</button>
+  </form>
+
+  <div id="confirmBox" class="d-none mt-4" role="status"></div>
   </div>
 
-  <div class="form-field p-5">
-  <label for="fieldText" class="form-label">Email address</label>
-  <input type="email" class="form-control" id="fieldText" placeholder="name@example.com">
-  <div class="form-text">
-    We’ll never share your email with anyone else.
-  </div>
-  </div>
-
-  <div class="form-field p-5">
-  <label for="fieldSelect" class="form-label">Message topic</label>
-  <select class="form-control" id="fieldSelect">
-    <option selected>Choose one…</option>
-    <option value="1">Question</option>
-    <option value="2">Comment</option>
-    <option value="3">Help</option>
-  </select>
-  </div>
-
-<div class="form-field p-5">
-  <label for="exampleFormControlTextarea2" class="form-label">Write your message here</label>
-  <textarea class="form-control" id="exampleFormControlTextarea2" rows="4"></textarea>
-</div>
-
-  <div class="form-field p-5">
-  <input type="checkbox" id="checkLabel" class="check" />
-  <label for="checkLabel">I agree to send</label>
-  </div>
-
-  <div class="col-12 p-8">
-    <button type="submit" class="btn-solid theme-primary">Submit</button>
-  </div>
-</form>
-
-  </div>
-
+  </main>
    
   
 
