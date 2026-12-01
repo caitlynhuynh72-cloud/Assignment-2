@@ -105,7 +105,8 @@
 
 <!-- FILTER BUTTONS -->
 
-<div class="d-flex gap-2 mb-3" id="filters">
+<div class="container justify-content-center">
+    <div class="d-flex gap-2 mb-3" id="filters">
       <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
       <button type="button" class="btn-solid theme-primary filter-btn" data-category="Art" aria-pressed="false">Art</button>
       <button type="button" class="btn-solid theme-primary filter-btn" data-category="Concerts" aria-pressed="false">Concerts</button>
@@ -113,10 +114,14 @@
 
      <p id="count" role="status" aria-live="polite"></p>
     <p>Saved: <span id="savedCount">0</span></p>
-
+</div>
 
 <!-- Cards javascript -->
- <div class="row g-4" id="cardList"></div>
+  
+ <div class="container my-4">
+    <div id="cardList" class="row justify-content-center g-4"></div>
+  </div>
+
 
 
 

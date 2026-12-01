@@ -1,11 +1,10 @@
-// Cards (Homepage)
-
 const events = [
-{ id: 1, title: "A City in Tune: Mississauga's Greatest Hits", category: "Concerts", TimeRanges: 12 },
-{ id: 2, title: "Daniel in the Lions' Den", category: "Art", TimeRanges: 6 },
-{ id: 3, title: "Ekran Mississauga Polish Film Festival", category: "Art", TimeRanges: 6 },
-{ id: 4, title: "The Spongebob Musical", category: "Concerts", TimeRanges: 8 },
+{ id: 1, title: "A City in Tune: Mississauga's Greatest Hits", category: "Concerts", TimeRanges: 4, Image: "images/Feature 1.jpg", Description: "From the 1960s to the present day, discover the artists who made Mississauga a powerhouse of global music and explore nearly seven decades of unforgettable hits.", alt: "Text reading:A city in tune, Mississaugas greatest hits"},
+{ id: 2, title: "Daniel in the Lions' Den", category: "Art", TimeRanges: 3, Image: "images/Card 2.jpg", Description:"Presented by The Originals Live", alt:"Image of a blue lion and yellow man with text reading: The originals live presents Daniel in the Lions' den live on stage" },
+{ id: 3, title: "Ekran Mississauga Polish Film Festival", category: "Art", TimeRanges: 5, Image: "images/Card 3.jpg", Description: "Welcome to the 17th EKRAN Polish Film Festival", alt: "green mouth with film for a tongue with text reading: Ekran Polish Film Festival" },
+{ id: 4, title: "The Spongebob Musical", category: "Concerts", TimeRanges: 2, Image: "images/Card 4.png", Description: "Presented by the Clarkson Music Theatre as part of the Encore Series", alt:"Text reading: Encrore series - 2026 - 2027 SEASON, The Spongebob musical"},
+{ id: 5, title: "Mississauga Festival of Trees 2026", category: "Art", TimeRanges: 8, Image: "images/Card 5.png", Description: "ExpePresented by the Mississauga Symphony Orchestra & the Mississauga Symphony Youth Orchestra", alt:"Text reading: Mississauga Festival of Trees December 4 - 13, 2026 Art exhibition Artisan market workshops"},
+{ id: 6, title: "Sing Along", category: "Concerts", TimeRanges: 2, Image: "images/Card 6.jpg", Description: "Presented by Maple Arts and The Canadian Arabic Orchestra", alt: "Image of a shape with a mic and audience inside"},
+{ id: 7, title: "Love Local Music: Peace Angels Christmas Concert", category: "Concerts", TimeRanges: 3, Image: "images/Card 7.jpg", Description: "Featuring award winning musicians, outstanding instrumentalists, inspiring vocalists including Alexis Martinez, and the beautiful Dolce De Soleil Choir, this special concert brings together music, community and compassion in a celebration for all ages.", alt:"Image of people performing"},
+{ id: 8, title: "New Beginnings: Snow and Angels", category: "Concerts", TimeRanges: 2, Image: "images/Card 8.jpg", Description: "Presented by the Mississauga Festival Choir", alt:"Image of flowers on a tree"}
 ];
-
-
-
