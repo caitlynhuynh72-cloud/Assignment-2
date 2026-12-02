@@ -8,6 +8,7 @@ Theme: Misssissauga events calender and website - showcasing upcoming events and
 Navbar
 Carousel
 Filter bar and filter buttons
+Cards rendered by javascript
 footer
 
 (Details page)
@@ -25,6 +26,8 @@ footer
 
 ## Images / Assets
 All images were taken from the Mississauga arts and culture events website, and are only to be used for academic purposes.
+
+Decripttions about the events (text on cards) and any other information about the events were taken from the website aswell.
 
 In the homepage for the accordian text, I copied the text from the visitmississauga.ca 
 

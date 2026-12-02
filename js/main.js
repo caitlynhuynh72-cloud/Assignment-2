@@ -12,6 +12,18 @@ themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
 themeBtn.setAttribute("aria-pressed", goDark);
 });
 
+// Hide/show message button
+
+const note = document.querySelector("#note");
+const noteBtn = document.querySelector("#noteBtn");
+
+noteBtn.addEventListener("click", () => {
+const isHidden = note.classList.toggle("d-none");
+noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+noteBtn.setAttribute("aria-expanded", !isHidden);
+});
+
+
 // Card counter
 const savedIds = [];
 const cardList = document.querySelector("#cardList");
@@ -100,3 +112,61 @@ savedIds.splice(savedIds.indexOf(id), 1);
 savedCount.textContent = savedIds.length;
 });
 
+
+// CONTACT PAGE
+const form = document.querySelector("#contactForm");
+if (form) {
+
+// field must be filled in otherwirse show invalid message 
+function showError(input, message) {
+input.classList.add("is-invalid");
+document.querySelector(`#${input.id}Feedback`).textContent = message;
+}
+function clearError(input) {
+input.classList.remove("is-invalid");
+document.querySelector(`#${input.id}Feedback`).textContent = "";
+}
+
+// Field must be filled out otherwise show invalid message
+function checkField(input) {
+clearError(input);
+if (input.validity.valueMissing) {
+showError(input, input.type === "checkbox" ? "Please tick this box." : "This field is required.");
+return false;
+}
+if (input.validity.typeMismatch) {
+showError(input, "Enter a valid email address.");
+return false;
+}
+if (input.validity.tooShort) {
+showError(input, `Please write at least ${input.minLength} characters.`);
+return false;
+}
+return true;
+}
+form.addEventListener("submit", event => {
+event.preventDefault();
+let allGood = true;
+form.querySelectorAll("[required]").forEach(field => {
+if (!checkField(field)) allGood = false;
+});
+if (!allGood) {
+form.querySelector(".is-invalid").focus();
+return;
+}
+});
+
+// Shown message after submitting, with the use of the filled in first name 
+const firstName = document.querySelector("#firstName");
+const confirmBox = document.querySelector("#confirmBox");
+confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
+confirmBox.classList.remove("d-none");
+form.reset();
+
+form.addEventListener("input", event => {
+if (event.target.classList.contains("is-invalid")) {
+checkField(event.target);
+}
+});
+
+}
