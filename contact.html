@@ -7,7 +7,11 @@
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+
 
 </head>
 <body>
@@ -60,13 +64,13 @@
          <form id="contactForm" style="max-width: 700px" novalidate>
           
             <div class="form-field mb-3">
-              <input type="text" class="form-control" placeholder="First name" aria-label="First name" required aria-describedby="firstNameFeedback">
+              <input type="text" id="firstName" class="form-control" placeholder="First name" aria-label="First name" required aria-describedby="firstNameFeedback">
                 <div id="firstNameFeedback" class="invalid-feedback"></div>
             </div>
 
             <div class="form-field mb-3">
-              <input type="text" class="form-control" placeholder="Last name" aria-label="Last name" required aria-describedby="lastNameFeedback">
-                <div id="lirstNameFeedback" class="invalid-feedback"></div>
+              <input type="text" id="lastName" class="form-control" placeholder="Last name" aria-label="Last name" required aria-describedby="lastNameFeedback">
+                <div id="lastNameFeedback" class="invalid-feedback"></div>
             </div>
 
             <div class="form-field mb-3">
@@ -87,9 +91,10 @@
 
             <div class="form-field mb-3">
               <label for="message" class="form-label">Message</label>
-                <textarea class="form-control" id="message" rows="4" required minlength="10" aria-describedby="messageFeedback"></textarea>
-                  <div id="messageFeedback" class="invalid-feedback"></div>
-              </div>
+              <textarea class="form-control" id="message" rows="4" required minlength="10" aria-describedby="messageFeedback wordCount"></textarea>
+              <div id="wordCount" class="form-text text-end">0 words</div>
+              <div id="messageFeedback" class="invalid-feedback"></div>
+            </div>
 
             <div class="form-field mb-3">
               <input type="checkbox" id="consent" class="check" required aria-describedby="consentFeedback">
@@ -97,6 +102,8 @@
                   <div id="consentFeedback" class="invalid-feedback"></div>
               </div>
               <button type="submit" class="btn-solid theme-primary">Submit</button>
+
+
   </form>
 
   <div id="confirmBox" class="d-none mt-4" role="status"></div>

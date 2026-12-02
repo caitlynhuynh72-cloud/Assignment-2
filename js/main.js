@@ -4,6 +4,7 @@
 //Light and Dark theme button
 
 const themeBtn = document.querySelector("#themeBtn");
+if (themeBtn) {
 themeBtn.addEventListener("click", () => {
 const root = document.documentElement;
 const goDark = root.getAttribute("data-bs-theme") !== "dark";
@@ -12,21 +13,26 @@ themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
 themeBtn.setAttribute("aria-pressed", goDark);
 });
 
+}
+
 // Hide/show message button
 
 const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
 
+if (note && noteBtn) {
 noteBtn.addEventListener("click", () => {
 const isHidden = note.classList.toggle("d-none");
 noteBtn.textContent = isHidden ? "Show note" : "Hide note";
 noteBtn.setAttribute("aria-expanded", !isHidden);
 });
-
+}
 
 // Card counter
 const savedIds = [];
 const cardList = document.querySelector("#cardList");
+
+if (cardList) {
 const savedCount = document.querySelector("#savedCount");
 
 
@@ -44,6 +50,7 @@ function cardHTML(t) {
         <img src="${t.Image || "default.jpg"}" class="card-img-top" alt="${t.title}" style="width: 100%; object-fit: cover">
             <h5 class="card-title">${t.title}</h5>
             <p>${t.category} · ${TimeRangesLabel(t.TimeRanges)}</p>
+            <p class="card-text">${t.Description}</p>
         
             <button type="button" class="btn-solid theme-primary mt-auto save-btn ${isSaved ? "is-saved" :""}"
             data-id="${t.id}" aria-pressed="${isSaved}"> ${isSaved ? "Saved" : "Save"} </button>
@@ -112,6 +119,8 @@ savedIds.splice(savedIds.indexOf(id), 1);
 savedCount.textContent = savedIds.length;
 });
 
+}
+
 
 // CONTACT PAGE
 const form = document.querySelector("#contactForm");
@@ -154,19 +163,36 @@ if (!allGood) {
 form.querySelector(".is-invalid").focus();
 return;
 }
-});
 
 // Shown message after submitting, with the use of the filled in first name 
 const firstName = document.querySelector("#firstName");
 const confirmBox = document.querySelector("#confirmBox");
 confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
 confirmBox.classList.remove("d-none");
+
 form.reset();
 
+});
+
 form.addEventListener("input", event => {
-if (event.target.classList.contains("is-invalid")) {
+  if (event.target.classList.contains("is-invalid")) {
 checkField(event.target);
 }
-});
+  });
+
+  //Word counter for message field
+  const messageInput = document.querySelector("#message");
+  const wordCount = document.querySelector("#wordCount");
+
+  if (messageInput && wordCount) {
+  messageInput.addEventListener("input", () => {
+    const text = messageInput.value.trim();
+    const words = text === "" ? 0 : text.split(/\s+/).length;
+    wordCount.textContent = `${words} ${words === 1 ? "word" : "words"}`;
+  });
+}
+
+form.reset();
+if (wordCount) wordCount.textContent = "0 words";
 
 }
