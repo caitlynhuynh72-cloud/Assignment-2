@@ -121,6 +121,8 @@ savedCount.textContent = savedIds.length;
 
 }
 
+// DETAILS PAGE 
+
 
 // CONTACT PAGE
 const form = document.querySelector("#contactForm");

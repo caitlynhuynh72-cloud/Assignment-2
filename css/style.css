@@ -1,0 +1,103 @@
+/* HOME PAGE */
+
+#carouselStacked{
+    margin-bottom: 80px;
+}
+
+[data-bs-theme="light"] #themeBtn .btn-subtle {
+    --bs-btn-color: black;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-color: white;
+}
+
+[data-bs-theme="dark"] #themeBtn {
+    --bs-btn-color: white;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-color: white;
+}
+
+/* NAVBAR */
+[data-bs-theme="light"] .navbar.bg-1,
+[data-bs-theme="light"] .navbar .drawer {
+    background-color: #4B95EF;
+    --bs-navbar-color: #ffffff;
+    --bs-navbar-hover-color: #d9e8f5;
+    --bs-navbar-active-color: #ffffff;
+    --bs-navbar-brand-color: #ffffff;
+    --bs-navbar-brand-hover-color: #d9e8f5;
+}
+
+/* NAVBAR DARK MODE */
+[data-bs-theme="dark"] .navbar.bg-1,
+[data-bs-theme="dark"] .navbar .drawer {
+    background-color: #204169;
+}
+
+            /* BODY */
+
+/* Carousel buttons*/
+[data-bs-theme="light"] #carouselStacked .btn-icon {
+
+    --bs-btn-bg: #0087FD;
+    --bs-btn-color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] #carouselStacked .btn-icon {
+
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-color: black;
+}
+
+/* Hide/Show button */
+[data-bs-theme="light"] #noteBtn {
+
+    --bs-btn-bg: #0087FD;
+    --bs-btn-color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] #noteBtn {
+
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-color: black;
+}
+
+/* Filter buttons*/
+[data-bs-theme="dark"] #filters .filter-btn {
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-color: black;
+    --bs-btn-border-color: #FFFFFF;
+    --bs-btn-hover-bg: #FFFFFF;
+    --bs-btn-hover-color: black;
+
+}
+
+ /* Card color*/
+    [data-bs-theme="light"] #cardList .card {
+    --bs-card-bg: #FFFFFF;
+    --bs-card-border-color: #65758E;
+    --bs-card-color: black;
+}
+/* Card buttons*/
+[data-bs-theme="dark"] #cardList .card :is(button, a.btn, .btn-solid, .btn-subtle) {
+
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-color: black;
+    --bs-btn-border-color: #FFFFFF;
+    --bs-btn-hover-bg: #FFFFFF;
+    --bs-btn-hover-color: black;
+}
+
+[data-bs-theme="light"] .Foot {
+    background-color: #758AA4;
+}
+
+
+        /*CONTACT PAGE*/
+[data-bs-theme="dark"] .btn-solid.theme-primary {
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-color: black;
+    --bs-btn-border-color: #FFFFFF;
+    --bs-btn-hover-bg: #FFFFFF;
+    --bs-btn-hover-color: black;
+
+}
