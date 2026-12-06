@@ -40,9 +40,41 @@ function TimeRangesLabel(hours) {
   return `${hours} hrs`;
 }
 
+// Open / Close status
+
+// For the time set for each event
+function toMinutes(timeStr) {
+  const [hours, minutes] = timeStr.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+function getEventStatus(hoursSchedule) {
+  if (!hoursSchedule) return {text: "Closed", isOpen: false};
+
+   const now = new Date();
+  const torontoTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Toronto" }));
+  const day = torontoTime.getDay();
+  const currentMinutes = torontoTime.getHours() * 60 + torontoTime.getMinutes();
+
+  const today = hoursSchedule[day];
+  if (!today) return { text: "Closed", isOpen: false };
+
+  const openMin = toMinutes(today.open);
+  const closeMin = toMinutes(today.close);
+
+  if (currentMinutes >= openMin && currentMinutes < closeMin) {
+    return { text: "Open now", isOpen: true };
+  }
+
+  return { text: "Closed", isOpen: false };
+}
+
 // Cards
 function cardHTML(t) {
         const isSaved = savedIds.includes(t.id);
+        const status = getEventStatus(t.hours);
+        const badgeClass = status.isOpen ? "bg-success" : "bg-danger";
+
  return `
     <div class="col-12 col-md-6 col-lg-4">
     <div class="card h-100">
@@ -51,7 +83,7 @@ function cardHTML(t) {
             <h5 class="card-title">${t.title}</h5>
             <p>${t.category} · ${TimeRangesLabel(t.TimeRanges)}</p>
             <p class="card-text">${t.Description}</p>
-        
+            <span class="badge ${badgeClass} mb-2">${status.text}</span>
             <button type="button" class="btn-solid theme-primary mt-auto save-btn ${isSaved ? "is-saved" :""}"
             data-id="${t.id}" aria-pressed="${isSaved}"> ${isSaved ? "Saved" : "Save"} </button>
     </div>
@@ -121,7 +153,7 @@ savedCount.textContent = savedIds.length;
 
 }
 
-// DETAILS PAGE 
+            // DETAILS PAGE 
 
 
 // CONTACT PAGE

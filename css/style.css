@@ -87,8 +87,55 @@
     --bs-btn-hover-color: black;
 }
 
-[data-bs-theme="light"] .Foot {
+
+/* footer */
+.Site-footer {
+    display: flex;
+    justify-content: center;
+    padding:30px;
     background-color: #758AA4;
+    gap: 50px;
+}
+
+.footer-links, a {
+    display: flex;
+    gap: 20px;
+    text-decoration: none;
+    color: black;
+}
+
+        /* DETAILS PAGE*/
+
+.hero-banner {
+    background-color: #569aec;
+    padding: 40px;
+
+}
+
+.hero-sidebar {
+    background-color: #3f81d2;
+    padding: 40px;
+}
+
+@media (min-width: 768px) {
+    .hero-grid {
+        display:grid;
+        grid-template-columns: 2fr 1fr;
+        padding: 10px;
+        gap: 20px;
+}
+
+    .hero-banner, img {
+        padding: 30px;
+    }
+
+    .hero-banner, h4, p {
+        font-size: 20px;
+    }
+
+    .hero-sidebar, a {
+        margin-bottom: 30px;
+    }
 }
 
 

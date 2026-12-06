@@ -34,6 +34,8 @@ Decripttions about the events (text on cards) and any other information about th
 In the homepage for the accordian text, I copied the text from the visitmississauga.ca 
 
 ## AI usage
-I only used AI in order to find some code that I had trouble finding in the Bootstrap 6 document
+To find some code that I had trouble finding in the Bootstrap 6 document
 
 Used to help with figuring out code to overwrite bootstrap with CSS
+
+Help with figuring out code for homepage card open / closed status 
