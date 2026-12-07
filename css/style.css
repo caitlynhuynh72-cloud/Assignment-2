@@ -71,6 +71,25 @@
 
 }
 
+/* Card layout */
+#cardList {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    #cardList {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media (min-width: 1200px) {
+    #cardList {
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+
  /* Card color*/
     [data-bs-theme="light"] #cardList .card {
     --bs-card-bg: #FFFFFF;
@@ -135,6 +154,10 @@
 
     .hero-sidebar, a {
         margin-bottom: 30px;
+    }
+
+    .hero-banner, line {
+        text-align: center;
     }
 }
 

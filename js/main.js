@@ -48,6 +48,7 @@ function toMinutes(timeStr) {
   return hours * 60 + minutes;
 }
 
+// Open and closed status based on the schedule of hours set in data.js
 function getEventStatus(hoursSchedule) {
   if (!hoursSchedule) return {text: "Closed", isOpen: false};
 
